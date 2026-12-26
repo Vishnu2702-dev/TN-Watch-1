@@ -14,10 +14,9 @@ register.
 
 ## 1. Programme context and controlled baseline
 
-TN-Watch-1 reuses the controlled **R-FOS `0.2.0-host`** kernel baseline
-([`Vishnu2702-dev/R-FOS-private`](https://github.com/Vishnu2702-dev/R-FOS-private),
-local sibling `../R-FOS`; including its `dev-leon3-qemu` development
-increment, which is not used here). R-FOS files are compiled **in place**:
+TN-Watch-1 reuses the controlled **R-FOS `0.2.0-host`** kernel baseline at the
+local sibling `../R-FOS` (including its `dev-leon3-qemu` development increment,
+which is not used here). R-FOS files are compiled **in place**:
 
 - nothing under `R-FOS/` is edited, copied-and-patched or regenerated;
 - `R-FOS/releases/SHA256SUMS` (144 entries) is the integrity record and is

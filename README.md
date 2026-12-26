@@ -65,19 +65,15 @@ The controlled R-FOS baseline lives outside this directory at `../R-FOS` and is
 `dev-leon3-qemu` deliverables remain untouched in that tree and are not reused
 as TN-Watch-1 target evidence.
 
-### Clone layout
+### Baseline layout
 
 Host and QEMU builds compile the controlled R-FOS baseline in place from a
-sibling `../R-FOS` directory. In a fresh parent directory:
+sibling `../R-FOS` directory. The controlled R-FOS baseline is not part of this
+repository and is never modified by it; provide it as a sibling checkout
+before building.
 
-```sh
-git clone https://github.com/Vishnu2702-dev/R-FOS-private.git R-FOS
-git clone https://github.com/Vishnu2702-dev/TN-Watch-1.git TN-Watch-1
-(cd R-FOS && shasum -a 256 -c releases/SHA256SUMS)
-```
-
-For reproducible releases, clone R-FOS at the commit whose
-`releases/SHA256SUMS` manifest has SHA-256
+For reproducible releases, the sibling baseline's `releases/SHA256SUMS` must
+verify (`shasum -a 256 -c releases/SHA256SUMS`) and have manifest SHA-256
 `70ddb37c7ffb37c3eeb8f3d6e9dbaaab23f415b75956f5aa122a6e831267f6c7`.
 
 ## Mission-layer modules (development models)
