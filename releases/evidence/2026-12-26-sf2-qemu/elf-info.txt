@@ -1,0 +1,253 @@
+$ /opt/homebrew/bin/arm-none-eabi-readelf -h -l -S /Users/vishnuchaithanyaav/Documents/REVE/TN-Watch-1/build/sf2/tnw-sf2.elf
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x1c9
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          255036 (bytes into file)
+  Flags:                             0x5000200, Version5 EABI, soft-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         3
+  Size of section headers:           40 (bytes)
+  Number of section headers:         18
+  Section header string table index: 17
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .isr_vector       PROGBITS        00000000 001000 0001c4 00   A  0   0  4
+  [ 2] .text             PROGBITS        000001c8 0011c8 00a9b8 00  AX  0   0  8
+  [ 3] .data             PROGBITS        20000000 00c000 000004 00  WA  0   0  4
+  [ 4] .bss              NOBITS          20000008 00c008 006f20 00  WA  0   0  8
+  [ 5] .ARM.attributes   ARM_ATTRIBUTES  00000000 00c004 00002b 00      0   0  1
+  [ 6] .debug_info       PROGBITS        00000000 00c02f 014936 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        00000000 020965 003327 00      0   0  1
+  [ 8] .debug_loclists   PROGBITS        00000000 023c8c 009163 00      0   0  1
+  [ 9] .debug_aranges    PROGBITS        00000000 02cdf0 000318 00      0   0  8
+  [10] .debug_rnglists   PROGBITS        00000000 02d108 001048 00      0   0  1
+  [11] .debug_line       PROGBITS        00000000 02e150 009e19 00      0   0  1
+  [12] .debug_str        PROGBITS        00000000 037f69 002508 01  MS  0   0  1
+  [13] .debug_frame      PROGBITS        00000000 03a474 0014b4 00      0   0  4
+  [14] .debug_line_str   PROGBITS        00000000 03b928 0000d4 01  MS  0   0  1
+  [15] .symtab           SYMTAB          00000000 03b9fc 001e80 10     16 346  4
+  [16] .strtab           STRTAB          00000000 03d87c 000af8 00      0   0  1
+  [17] .shstrtab         STRTAB          00000000 03e374 0000c5 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), y (purecode), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x001000 0x00000000 0x00000000 0x0ab80 0x0ab80 R E 0x1000
+  LOAD           0x00c000 0x20000000 0x0000ab80 0x00004 0x00004 RW  0x1000
+  LOAD           0x000008 0x20000008 0x0000ab84 0x00000 0x06f20 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .isr_vector .text 
+   01     .data 
+   02     .bss 
+
+$ /opt/homebrew/bin/arm-none-eabi-size /Users/vishnuchaithanyaav/Documents/REVE/TN-Watch-1/build/sf2/tnw-sf2.elf
+   text	   data	    bss	    dec	    hex	filename
+  43900	      4	  28448	  72352	  11aa0	/Users/vishnuchaithanyaav/Documents/REVE/TN-Watch-1/build/sf2/tnw-sf2.elf
+
+$ /opt/homebrew/bin/arm-none-eabi-nm -n /Users/vishnuchaithanyaav/Documents/REVE/TN-Watch-1/build/sf2/tnw-sf2.elf
+00000000 R sf2_vectors
+000001c8 T Reset_Handler
+00000214 t start
+00000244 T next_id
+00000274 T lookup
+000002b8 T rf_init
+000002f4 T rf_shutdown
+0000033c T rf_self
+00000354 T rf_metrics
+00000380 T rf_get
+000003f4 T park
+00000404 T rf_create
+000004d4 T rf_delete
+00000570 T rf_suspend
+000005d0 T reschedule
+00000610 T rf_resume
+00000670 T rf_priority
+000006d8 T rf_yield
+000006f8 T rf_sleep
+00000744 T rf_run
+00000890 T timers_reset
+000008b4 T timers_detach
+000008f0 T rf_timer
+000009d8 T rf_cancel
+00000a34 T rf_overruns
+00000a9c T timers_due
+00000b7c t advance.part.0
+00000c4c T rf_advance
+00000c6c T rf_tick
+00000cc8 T trip
+00000d48 T rf_fault
+00000d98 T rf_inject
+00000de4 T rf_monitor
+00000e5c T rf_beat
+00000e9c T monitor_check
+00000f0c T signal_bits
+00000f40 T rf_notify
+00000fa8 T rf_wait
+00001060 T recompute
+000010bc t best_waiter
+0000110c t wait_on
+00001180 t find
+000011dc t allocate.part.0
+0000124c T sync_reset
+00001278 T rf_sem
+000012bc T rf_mutex
+000012e4 T rf_destroy
+00001368 T rf_take
+000013a8 T rf_give
+000013f0 T rf_lock
+00001448 T rf_unlock
+000014a8 T pool_reset
+000014e4 T rf_pool_stats
+00001508 T rf_alloc
+00001618 T rf_validate
+000016d0 T rf_release
+00001738 T rf_damage_guard
+00001788 T rf_damage_head
+000017d8 T irq_reset
+00001804 T rf_irq_bind
+00001878 T rf_irq_raise
+000018bc T rf_irq_service
+00001978 T rf_read
+000019b0 T rf_write
+000019e8 T tnw_crc32_update
+00001a1c T tnw_crc32
+00001a58 T tnw_fence_init
+00001a80 T tnw_fence_update
+00001b44 T tnw_fence_authority
+00001b64 T tnw_fence_faults
+00001b70 T tnw_fence_epoch
+00001b80 T tnw_checkpoint_encode
+00001c78 T tnw_checkpoint_decode
+00001e70 T tnw_checkpoint_validate
+00001ee4 T tnw_fence_accept_peer
+00001f80 T tnw_fence_peer_valid
+00001f88 t evaluate_internal.isra.0
+000021cc T tnw_eps_validate_policy
+0000224c T tnw_eps_init
+00002290 T tnw_eps_evaluate
+000022bc T tnw_eps_reset_lcl
+00002334 T tnw_sensor_gate_validate
+00002374 T tnw_sensors_init
+000023e4 T tnw_sensors_update
+000024f0 T tnw_sensors_status
+00002560 T tnw_sensors_healthy_mask
+000025e0 T tnw_sensors_check
+000026a4 T tnw_payload_validate_policy
+000026e8 T tnw_payload_init
+00002750 T tnw_payload_find
+00002798 T tnw_payload_find_request
+000027e0 T tnw_payload_submit
+0000291c T tnw_payload_complete
+00002b00 T tnw_payload_downlink_done
+00002b88 T tnw_payload_expire
+00002bfc T tnw_payload_purge
+00002c78 T tnw_payload_credits_used
+00002c80 T tnw_payload_quarantine_count
+00002c88 T tnw_frame_encode
+00002d5c T tnw_frame_decode
+00002e4c T tnw_rx_reset
+00002e58 T tnw_comm_accept_cmd
+00002edc T tnw_supervisor_policy_validate
+00002ee8 T tnw_supervisor_init
+00002f54 T tnw_supervisor_report_selftest
+00002f74 T tnw_supervisor_tick
+0000338c T tnw_supervisor_command
+00003444 T sf2_console_putc
+00003454 T sf2_console_puts
+00003470 T sf2_console_hex32
+000034c0 T sf2_console_u32
+0000350c T sf2_console_i64
+000035bc T memcpy
+000035d0 T memset
+000035e0 T memmove
+00003614 T memcmp
+0000363c t task_trampoline
+00003668 T port_begin
+000036a4 T port_end
+000036cc T port_create
+00003740 T port_delete
+0000375c T port_enter
+000037c0 T port_leave
+00003810 T SysTick_Handler
+00003820 T sf2_unexpected_irq
+00003830 T sf2_fault_handler
+0000388c T sf2_fatal
+000038b0 T sf2_boot_main
+00003908 t test_eps_sample
+0000396c t rr_entry
+000039a8 t mission_update_health_link
+00003a88 t mission_task
+00003d64 t phase_end
+00003db8 t check_u64
+00003e64 t health_ok.constprop.0
+00003f68 t phase_sensors
+000043fc t safe_to_nominal.constprop.0
+0000447c t recover_from_emergency.constprop.0
+00004720 t phase_comm
+00004c3c t phase_eps
+00005168 t phase_fence
+00005a70 t phase_payload
+000062fc T sf2_selftest
+000080a8 T Unhandled_Handler
+000080aa T Unexpected_IRQ_Handler
+000080b2 T MemManage_Handler
+000080b8 T BusFault_Handler
+000080be T HardFault_Handler
+000080c4 T UsageFault_Handler
+000080ca T sf2_fault_dispatch
+000080d0 T sf2_context_switch
+000080e0 T __aeabi_uldivmod
+00008110 T __udivmoddi4
+00008444 W __aeabi_idiv0
+00008444 W __aeabi_ldiv0
+00008448 t digits.0
+0000ab80 A _sidata
+20000000 D _sdata
+20000000 d g_data_probe
+20000004 D _edata
+20000008 B _sbss
+20000008 B k
+20000ff8 b sequence
+20001000 b timers
+20001300 b objects
+20001480 b stats
+20001498 b blocks
+20003a98 b lines
+20003c18 b current_task
+20003c1c b slots
+20003c4c b port_active
+20003c50 b scheduler_sp
+20003c58 b task_stacks
+20005c58 B sf2_systick_irqs
+20005c5c B sf2_unexpected_irqs
+20005c60 b g_rr_len
+20005c64 b g_rr_log
+20005c6c b g_rr_fail
+20005c70 b g_mission
+20006798 b g_phase
+2000679c b g_phase_name
+200067a0 b g_failures
+200067a4 b g_checks
+200067a8 b g_sf
+20006d08 b g_catalog
+20006f18 b g_bss_probe
+20006f28 B _ebss
+20010000 R _estack

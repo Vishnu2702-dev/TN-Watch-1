@@ -1,0 +1,12 @@
+TN-Watch-1 SmartFusion2/QEMU development boot build record
+scope: QEMU emcraft-sf2 emulator model only; NOT KRYTEN-M3+ hardware; NOT flight
+source root: TN-Watch-1 (R-FOS 0.2.0 controlled baseline compiled in place, unmodified)
+build command: ports/sf2/build.sh build/sf2 (and build/sf2-repro for reproducibility)
+clean builds byte-identical: yes
+tnw-sf2.elf sha256: 687cc106ab7746a984f241cafe158993b19bf57c5b5c5aae9dcc593788a5157a (255756 bytes)
+tnw-sf2.bin sha256: 82aa1991f0d211c049e72bb1d9767e189e59dc71affa4d5930fe73a55295c2f4 (43908 bytes)
+canonical transcript sha256: 1e55714693442481fae3da736982ba078695563864eb26ccca2050682065f740 (1155 bytes)
+R-FOS releases/SHA256SUMS sha256: 70ddb37c7ffb37c3eeb8f3d6e9dbaaab23f415b75956f5aa122a6e831267f6c7 (144 entries verified)
+arm-none-eabi-gcc: arm-none-eabi-gcc (GCC) 16.2.0
+arm-none-eabi-objcopy: GNU objcopy (GNU Binutils) 2.47.20260726
+qemu-system-arm: QEMU emulator version 11.2.0

@@ -1,0 +1,18 @@
+
+TN-Watch-1 Cortex-M3 SmartFusion2/QEMU development boot
+scope: QEMU emcraft-sf2 emulator model only; NOT KRYTEN-M3+ hardware; NOT flight
+kernel: controlled R-FOS 0.2.0 cooperative core reused in place (unmodified)
+port: cooperative context switch; SysTick is counted only, never pre-empts tasks
+mission: caller-configured policy/FDIR development model without flight thresholds
+phase 1: runtime, .data/.bss and CRC-32 PASS
+phase 2: SysTick timer interrupt delivery PASS
+phase 3: R-FOS round-robin dispatch, yield and context switch PASS
+phase 4: OBC fencing and peer checkpoint validation PASS
+phase 5: EPS policy evaluation and latching current limiter model PASS
+phase 6: 22-channel sensor validation and health gate model PASS
+phase 7: payload descriptor credits, quarantine and timeout model PASS
+phase 8: bounded frame codec and fail-closed command policy PASS
+phase 9: supervisor mode, FDIR transitions and payload permit PASS
+phase 10: R-FOS mission integration: fence/EPS/sensors/payload/comm PASS
+summary: phases=10 checks=516 failures=0 faults=0 unexpected_irqs=0 systick_irq=yes
+BOOT SELFTEST PASS (TN-Watch-1 SF2/QEMU development scope only)

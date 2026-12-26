@@ -1,0 +1,9 @@
+scope: QEMU emcraft-sf2 emulator model only; NOT KRYTEN-M3+ hardware; NOT flight
+machine: emcraft-sf2 (SmartFusion2 SOM kit from Emcraft, M2S010)
+boot command: qemu-system-arm -M emcraft-sf2 -nographic -monitor none -serial stdio -kernel tnw-sf2.elf
+model facts observed via QEMU monitor (reference only):
+  eNVM 256 KiB at 0x00000000; eSRAM 64 KiB at 0x20000000
+  serial-mm 16550-style UART at 0x40000000 (LCR/LSR shift 2)
+  armv7m_systick clock-in cpuclk 142 MHz; mss-timer at 0x40004000
+  i2c, watchdog, CAN, GPIO, DMA, RTC, USB: unimplemented-device stubs
+qemu version: QEMU emulator version 11.2.0
